@@ -44,4 +44,11 @@ You can alternatively down-sample with a bucket time duration instead of the cou
 
 Last issue ! 
 
-You move the cursor on the panel, but the datapoint shown is not the one you are hover. This is beacause Time series manipulation on Warp10 doesn't sort ticks by timestamp ()
+You move the cursor on the panel, but the datapoint shown is not the one you are hover. This is because Time series manipulation on Warp10 doesn't sort ticks by timestamp (Warp10 doesn't do a thing that is not necessary).
+Let's sort the ticks for Grafana.
+
+```
+[ 'READ_TOKEN' 'os.cpu' {} $end $interval ] FETCH
+[ SWAP bucketizer.max $end 5 m 0 ] BUCKETIZE
+SORT
+```
