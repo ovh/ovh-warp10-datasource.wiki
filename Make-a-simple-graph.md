@@ -25,9 +25,23 @@ Query with this variables will adapt your time query to match Grafana ones.
 
 There is some others variables injected, see [Variables section](https://github.com/ovh/grafana-warp10/wiki/Query-variables)
 
+Ok, so let's see the next issue, your graph looks good when you look at it with a 1 h time range ? what about 1 month. There will be too much datapoints to display, in most of the time, your browser will crash.
+We have to down-sample the metric to take only significant count of datapoints. let's bucketize.
 
+```
+[ 'READ_TOKEN' 'os.cpu' {} $end $interval ] FETCH
+[ SWAP bucketizer.max $end 0 100 ] BUCKETIZE
+```
 
+With that, the query will firstly fetch datapoints on the choosen time range and then down-sample your metric to get only 100 datapoints per series... no more than 100.
 
+You can alternatively down-sample with a bucket time duration instead of the count of datapoints.
 
+```
+[ 'READ_TOKEN' 'os.cpu' {} $end $interval ] FETCH
+[ SWAP bucketizer.max $end 5 m 0 ] BUCKETIZE
+```
 
+Last issue ! 
 
+You move the cursor on the panel, but the datapoint shown is not the one you are hover. This is beacause Time series manipulation on Warp10 doesn't sort ticks by timestamp ()
