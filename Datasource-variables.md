@@ -6,4 +6,4 @@ Since WarpScript doesn't easily manage multi-line strings, you (actually) can't 
 
 If you choose `foo` as variable name in datasource configuration, this variable is availables as `$foo` on your WarpScript query
 
-You can also store macros in variables, make sure the content of the variable 
+You can also store macros in variables, make sure the content of the variable starts with `<%` and ends with `%>`
