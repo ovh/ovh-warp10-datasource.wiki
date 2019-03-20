@@ -27,7 +27,7 @@ To do it, you have to let in the stack a unique element with the structure below
 This script will result into:
 
 | columnA | columnA |
-=====================
+|---------|---------|
 | 10      | 10      |
 | 100     | 200     |
 
