@@ -28,7 +28,7 @@ There is an important thing to take care with this parameter, to respect the [Ny
 
 Ex: you scrappe your metrics every 5 minutes
 ```
-5 m 'SCRAPPING_PERIOD' STORE
+5 m 2 * 'SCRAPPING_PERIOD' STORE
 [ $READ_TOKEN 'os.cpu' {} $now 1 h ] FETCH
 [ SWAP bucketizer.mean $now $SCRAPPING_PERIOD 2 m MAX 0 ] BUCKETIZE
 ```
