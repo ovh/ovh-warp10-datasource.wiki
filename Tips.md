@@ -1,7 +1,7 @@
 # Some tips
 
 ## Bucketize period
-Often, when you fetch some series, you have top `BUCKETIZE` them it in order to reduce the datapoint count or apply a __reducer__ later. 
+Often, when you fetch some series, you have top `BUCKETIZE` it in order to reduce the datapoint count or apply a __reducer__ later. 
 Ex:
 ```
 [ $READ_TOKEN 'os.cpu' {} NOW 1 h ] FETCH
