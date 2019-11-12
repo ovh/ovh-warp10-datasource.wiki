@@ -2,6 +2,7 @@
 
 ## Bucketize period
 Often, when you fetch some series, you have top `BUCKETIZE` it in order to reduce the datapoint count or apply a __reducer__ later. 
+
 Ex:
 ```
 [ $READ_TOKEN 'os.cpu' {} NOW 1 h ] FETCH
@@ -12,6 +13,7 @@ Let's talk about `0 5 m 0`
 All the hell happens when you put the three __bucketizer__ parameters in "auto" mode (0 = auto).
 So firstly, we will force the starting date, because you know the fetching dates, you can use it to prevent magic determination of `BUCKETIZE` function.
 
+Ex:
 ```
 [ $READ_TOKEN 'os.cpu' {} $now 1 h ] FETCH
 [ SWAP bucketizer.mean $now 5 m 0 ] BUCKETIZE
